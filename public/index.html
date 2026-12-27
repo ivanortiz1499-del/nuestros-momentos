@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Nuestros momentos</title>
+<meta name="description" content="Colorea por número y descubre cada momento.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf6ee">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Momentos">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="galeria">
+  <header>
+    <div>
+      <h1>Nuestros momentos</h1>
+      <p>Pinta cada zona con el color de su número. El 0 se queda en blanco.</p>
+    </div>
+    <div class="acciones">
+      <button id="instalar" class="boton lleno">Instalar app</button>
+      <button id="compartirApp" class="boton">Compartir link</button>
+    </div>
+  </header>
+  <div id="tarjetas"></div>
+</main>
+
+<section id="taller" hidden>
+  <div id="barra">
+    <button id="volver" class="ic" aria-label="Volver a las láminas"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="titulo"><strong></strong><span></span></div>
+    <button id="deshacer" class="ic" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10H9"/></svg></button>
+    <button id="rehacer" class="ic" aria-label="Rehacer"><svg viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5 5 0 000 10h5"/></svg></button>
+    <button id="ajustar" class="ic" aria-label="Ver la lámina completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button id="menuBtn" class="ic" aria-label="Más opciones" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  </div>
+  <div id="lienzo"><canvas id="pintura"></canvas><canvas id="dibujo"></canvas></div>
+  <div id="panel">
+    <div id="herr" role="group" aria-label="Herramientas">
+      <button data-h="pincel" class="ic" aria-label="Pincel"><svg viewBox="0 0 24 24"><path d="M20 4L10 14M10 14c-3-1-5 1-5 3s-1 2-2 2c2 2 8 2 9-2 0-1-1-3-2-3z"/></svg></button>
+      <button data-h="relleno" class="ic" aria-label="Rellenar zona"><svg viewBox="0 0 24 24"><path d="M10 3l9 9-7 7-8-8 7-7M4 11h14M21 16c1 2 1.500 3 0 4-1.500-1-1-2 0-4z"/></svg></button>
+      <button data-h="borrador" class="ic" aria-label="Borrador"><svg viewBox="0 0 24 24"><path d="M9 19l-5-5 10-10 6 6-9 9zM9 9l6 6M11 19h9"/></svg></button>
+      <label id="grosor"><span class="punto"></span><input id="tam" type="range" min="4" max="60" value="22" aria-label="Grosor del pincel"></label>
+    </div>
+    <div id="paleta" role="group" aria-label="Colores"></div>
+  </div>
+  <div id="menu" hidden>
+    <label><input type="checkbox" id="oDentro"> No salirse de la zona</label>
+    <label><input type="checkbox" id="oResaltar"> Resaltar zonas del color</label>
+    <label><input type="checkbox" id="oPen"> Pintar solo con S Pen</label>
+    <label><input type="checkbox" id="oLineas"> Mostrar líneas y números</label>
+    <hr>
+    <button id="guardarImg">Guardar como imagen</button>
+    <button id="reiniciar">Empezar de nuevo</button>
+  </div>
+</section>
+
+<dialog id="dlg"><p></p><div><button class="boton" value="no">Cancelar</button><button class="boton lleno" value="si"></button></div></dialog>
+<div id="aviso" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
