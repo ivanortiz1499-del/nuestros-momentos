@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convierte el PDF del cuadernillo en public/laminas.json.
+"""Convierte el PDF del cuadernillo en laminas.json.
 
 Uso: python3 tools/extraer.py cuadernillo.pdf
 Requiere pdftocairo (poppler-utils). Cada zona sale con su número, que se
@@ -125,7 +125,7 @@ def main(pdf):
         print(f"{titulo:15} zonas {len(zonas)} números {len(nums)} sin número {sin} dobles {sum(len(z['t'])>1 for z in zonas)} error color {peor} contradicciones {malos}")
         salida.append(dict(id=id_, titulo=titulo, w=round((marco[2] - marco[0]) * ESCALA), h=round((marco[3] - marco[1]) * ESCALA),
                            zonas=res, lineas="".join(d(q["cmds"], marco) for q in lineas)))
-    out = os.path.join(os.path.dirname(__file__), "..", "public", "laminas.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "laminas.json")
     json.dump(salida, open(out, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     print("laminas.json", os.path.getsize(out) // 1024, "KB")
 

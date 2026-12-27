@@ -21,8 +21,8 @@ const tx = async (modo, f) => {
 const leer = id => tx("readonly", s => s.get(id)).catch(() => null);
 
 const ops = Object.assign({ dentro: true, resaltar: true, pen: false, penVisto: false, tam: 22 },
-  (() => { try { return JSON.parse(localStorage.ops || "{}"); } catch { return {}; } })());
-const guardarOps = () => { try { localStorage.ops = JSON.stringify(ops); } catch {} };
+  (() => { try { return JSON.parse(localStorage["momentos-ops"] || "{}"); } catch { return {}; } })());
+const guardarOps = () => { try { localStorage["momentos-ops"] = JSON.stringify(ops); } catch {} };
 
 /* ---------- Avisos ---------- */
 let tAviso;

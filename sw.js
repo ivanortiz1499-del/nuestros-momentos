@@ -1,5 +1,5 @@
 // Guarda la app completa para usarla sin internet. Al publicar cambios, sube VERSION.
-const VERSION = "momentos-1";
+const VERSION = "momentos-2";
 const ARCHIVOS = ["./", "app.css", "app.js", "laminas.json", "manifest.webmanifest",
   "fonts/poppins-latin-400-normal.woff2", "fonts/poppins-latin-600-normal.woff2", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION)

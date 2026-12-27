@@ -10,18 +10,17 @@ Incluye 9 láminas y una página libre.
 
 ## Probar en la computadora
 
-    python3 -m http.server -d public 8000
+    python3 -m http.server 8000
 
 ## Publicar
 
-Es un sitio estático en `public/`, sin compilación. `wrangler.jsonc` lo deja listo para Cloudflare Workers:
-en el panel, Workers & Pages → Create → importar este repositorio → Deploy. El repositorio puede ser privado;
-la app publicada la puede abrir cualquiera que tenga el link.
+Sitio estático en la raíz, sin compilación. En GitHub: Settings → Pages → Deploy from a branch → `main` / `(root)`.
+Con una cuenta gratuita de GitHub, el repositorio tiene que ser público.
 
-Al publicar cambios, aumenta `VERSION` en `public/sw.js` para que las apps instaladas se actualicen.
+Al publicar cambios, aumenta `VERSION` en `sw.js` para que las apps instaladas se actualicen.
 
 ## Regenerar las láminas
 
     python3 tools/extraer.py cuadernillo.pdf
 
-Tipografía: Poppins (SIL OFL, `public/fonts/LICENSE`).
+Tipografía: Poppins (SIL OFL, `fonts/LICENSE`).
